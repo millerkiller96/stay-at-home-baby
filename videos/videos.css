@@ -1,0 +1,221 @@
+@font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/outfit-latin.woff2") format("woff2");
+}
+
+:root {
+  --ink: #3b0764;
+  --ink-soft: #6d28d9;
+  --line: #e9d5ff;
+  --purple: #5b21b6;
+  --pink: #d4147a;
+  --pink-hot: #ff1f8e;
+  --green-deep: #15803d;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 110% -10%, #fce7f3 0%, transparent 55%),
+    radial-gradient(680px 380px at -15% 8%, #ede9fe 0%, transparent 52%),
+    #fff;
+  line-height: 1.45;
+}
+
+a { color: var(--pink); }
+a:hover { color: #be185d; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 1.1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--purple);
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+.back {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover { color: var(--pink); }
+
+.wrap {
+  width: min(880px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.6rem 0 3rem;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--pink-hot);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 0.45rem;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: var(--purple);
+}
+
+.line {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.35rem;
+  border: 2px dashed #7c3aed;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 42%, #fce7f3 0%, #f5f3ff 68%);
+}
+
+.ratio-16x9 {
+  width: min(100%, 860px);
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-9x16 {
+  width: min(100%, 340px);
+  aspect-ratio: 9 / 16;
+}
+
+.slot .x {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 660;
+  line-height: 0.8;
+  color: var(--purple);
+}
+
+video.player,
+iframe.player {
+  display: block;
+  margin: 0 auto 1.35rem;
+  border: 0;
+  border-radius: 16px;
+  background: #111;
+}
+
+video.player.ratio-16x9,
+iframe.player.ratio-16x9 { width: min(100%, 860px); aspect-ratio: 16 / 9; }
+
+video.player.ratio-9x16,
+iframe.player.ratio-9x16 { width: min(100%, 340px); aspect-ratio: 9 / 16; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.1rem;
+  margin: 0;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--green-deep);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.cta:hover { background: #166534; color: #fff; }
+
+.groups { display: grid; gap: 1.4rem; }
+
+.group h2 {
+  margin: 0 0 0.55rem;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 660;
+  font-size: 1.35rem;
+  color: var(--purple);
+}
+
+.group ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.group a.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.group a.row:hover { border-color: var(--purple); }
+
+.play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--green-deep);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.play svg { width: 0.85rem; height: 0.85rem; }
