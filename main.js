@@ -73,4 +73,19 @@
       }
     });
   });
+
+  document.querySelectorAll(".faq-item").forEach(function (item) {
+    var button = item.querySelector(".faq-q");
+    button.addEventListener("click", function () {
+      var willOpen = button.getAttribute("aria-expanded") !== "true";
+      document.querySelectorAll(".faq-item").forEach(function (other) {
+        var otherButton = other.querySelector(".faq-q");
+        var panel = other.querySelector(".faq-panel");
+        var open = willOpen && other === item;
+        other.classList.toggle("is-open", open);
+        otherButton.setAttribute("aria-expanded", open ? "true" : "false");
+        panel.setAttribute("aria-hidden", open ? "false" : "true");
+      });
+    });
+  });
 })();

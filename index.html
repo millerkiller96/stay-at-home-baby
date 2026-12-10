@@ -109,12 +109,8 @@
           <figcaption>Hold the product. Hit record.</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/family-baby.webp" width="1000" height="1500" alt="A mother sits on the floor at home, laughing as she steadies her baby." loading="lazy" decoding="async">
+          <img class="life-ring" src="assets/img/filming-ring-light.webp" width="1400" height="932" alt="A woman at home smiles into a phone mounted on a ring light, filming beside a clothing rack." loading="lazy" decoding="async">
           <figcaption>Film between real life.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/filming-ring-light.webp" width="1400" height="932" alt="A woman at home smiles into a phone mounted on a ring light, filming beside a clothing rack." loading="lazy" decoding="async">
-          <figcaption>Phone on a ring light.</figcaption>
         </figure>
         <figure>
           <!-- Expected file: assets/img/earnings-screenshot.png -->
@@ -142,11 +138,47 @@
     <section class="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <h2 id="faq-title">Quick answers</h2>
-        <ul class="faq-lines">
-          <li><strong>Followers?</strong> Not required. Brands pay for the video.</li>
-          <li><strong>Paid in 7 days?</strong> It is a work plan. Results vary. Income is not guaranteed.</li>
-          <li><strong>The full course?</strong> Optional. Start with the free guide.</li>
-        </ul>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-q" id="faq-followers-q" aria-expanded="false" aria-controls="faq-followers">
+                <span>Followers?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-followers" role="region" aria-labelledby="faq-followers-q" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>Not required. Brands pay for the video.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-q" id="faq-paid-q" aria-expanded="false" aria-controls="faq-paid">
+                <span>Paid in 7 days?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-paid" role="region" aria-labelledby="faq-paid-q" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>Maybe even faster, it depends on how well you stick to the plan. 'Paid' is defined as money pending to your payment account (Paypal, Stripe, etc.) Income is not guaranteed.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-q" id="faq-course-q" aria-expanded="false" aria-controls="faq-course">
+                <span>The full course?</span>
+                <svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-course" role="region" aria-labelledby="faq-course-q" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>Optional. Start with the free guide.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

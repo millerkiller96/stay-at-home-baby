@@ -265,6 +265,7 @@ h1 {
   object-fit: cover;
   border-radius: 16px;
 }
+.life img.life-ring { object-position: center 28%; }
 .life figcaption {
   margin-top: 0.4rem;
   font-weight: 650;
@@ -291,14 +292,60 @@ h1 {
 .founder h2 { margin: 0 0 0.4rem; font-size: 1.55rem; }
 .founder p { color: var(--ink-soft); }
 
-.faq { padding: 0 0 1.8rem; }
-.faq h2 { margin: 0 0 0.6rem; font-size: 1.45rem; }
-.faq-lines { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
-.faq-lines li {
+.faq { padding: 0.2rem 0 1.8rem; }
+.faq h2 { margin: 0 0 0.85rem; font-size: 1.45rem; }
+.faq-list { display: grid; gap: 0.65rem; }
+.faq-item {
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.65rem 0.8rem;
+  border-radius: 16px;
+}
+.faq-item h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.05rem 1.15rem;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 560;
+  line-height: 1.25;
+}
+.faq-q:hover { color: var(--terra-deep); }
+.faq-q:focus-visible {
+  outline: 3px solid #f0c27a;
+  outline-offset: 2px;
+}
+.faq-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  color: var(--terra);
+  transition: transform 0.28s ease;
+}
+.faq-item.is-open .faq-icon { transform: rotate(45deg); }
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+.faq-item.is-open .faq-panel { grid-template-rows: 1fr; }
+.faq-panel-inner { overflow: hidden; }
+.faq-panel p {
+  margin: 0;
+  padding: 0 1.15rem 1.15rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.55;
 }
 
 .band { background: var(--terra); color: #fffaf6; padding: 2rem 0; }
@@ -370,7 +417,7 @@ h1 {
 }
 
 @media (min-width: 720px) {
-  .life-grid { grid-template-columns: 1fr 1fr; }
+  .life-grid { grid-template-columns: 1fr 1fr 1fr; }
   .life img, .life .ph { height: 240px; }
   .hero-video .ph-x { font-size: 4.5rem; }
   .founder-grid { grid-template-columns: 220px 1fr; padding: 0.9rem; }
@@ -378,7 +425,6 @@ h1 {
   .band-grid { grid-template-columns: 0.8fr 1fr; }
 }
 @media (min-width: 980px) {
-  .life-grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
   .hero-video .ph-x { font-size: 6.25rem; }
   h1 { font-size: clamp(2.6rem, 3.4vw, 3.15rem); max-width: 14ch; }
   .hero { padding: 0.4rem 0 2rem; }
@@ -400,4 +446,5 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .faq-panel, .faq-icon { transition: none; }
 }
