@@ -257,20 +257,16 @@ h1 {
 .btn-ghost:hover { background: var(--green-deep); color: #fff; }
 
 .life { padding: 0.25rem 0 1.5rem; }
-.life-grid { display: grid; gap: 0.75rem; }
-.life figure { margin: 0; }
+.life-grid { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+.life figure { margin: 0; min-width: 0; }
 .life img {
   width: 100%;
   height: 220px;
+  min-width: 0;
   object-fit: cover;
   border-radius: 16px;
 }
 .life img.life-ring { object-position: center 28%; }
-.life img.life-earn {
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-position: center 30%;
-}
 .life figcaption {
   margin-top: 0.4rem;
   font-weight: 650;
@@ -475,6 +471,12 @@ h1 {
   .hero-photo { height: 340px; }
 }
 
+@media (min-width: 900px) {
+  .life-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
 @media (min-width: 860px) {
   .course-grid {
     grid-template-columns: 1.35fr 0.72fr;
@@ -484,10 +486,14 @@ h1 {
   .course-price { padding: 1.5rem 1.35rem 1.3rem; }
 }
 @media (min-width: 720px) {
-  .life-grid { grid-template-columns: 1fr 1fr minmax(240px, 280px); align-items: stretch; }
   .life figure { display: flex; flex-direction: column; }
-  .life img { flex: 1 1 auto; height: 240px; min-height: 240px; }
-  .life img.life-earn { flex: 0 0 auto; height: auto; min-height: 0; }
+  .life img:not(.life-earn) {
+    flex: 1 1 auto;
+    align-self: stretch;
+    width: 100%;
+    height: 240px;
+    min-height: 240px;
+  }
   .hero-video .ph-x { font-size: 4.5rem; }
   .founder-grid { grid-template-columns: 290px 1fr; padding: 0.9rem; align-items: center; }
   .band-grid { grid-template-columns: 0.8fr 1fr; }
@@ -515,4 +521,22 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .faq-panel, .faq-icon { transition: none; }
+}
+
+/* Pre-cropped earnings photo. The box matches the file, so the viewport never crops it again. */
+.life figure:has(.life-earn) { align-items: center; }
+.life img.life-earn {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 920 / 730;
+  object-fit: contain;
+  object-position: center;
+  margin-inline: auto;
+  align-self: center;
+  flex: none;
 }
