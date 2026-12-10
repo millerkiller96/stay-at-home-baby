@@ -286,7 +286,7 @@ h1 {
   width: 100%;
   height: 220px;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 62%;
   border-radius: 14px;
 }
 .founder h2 { margin: 0 0 0.4rem; font-size: 1.55rem; }
@@ -483,6 +483,7 @@ h1 {
   .hero-video .ph-x { font-size: 4.5rem; }
   .founder-grid { grid-template-columns: 220px 1fr; padding: 0.9rem; }
   .founder-grid img, .founder-grid .ph { height: 180px; }
+  .founder-grid img { object-position: center 72%; }
   .band-grid { grid-template-columns: 0.8fr 1fr; }
 }
 @media (min-width: 980px) {
