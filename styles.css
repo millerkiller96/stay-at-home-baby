@@ -284,9 +284,10 @@ h1 {
 }
 .founder-grid img {
   width: 100%;
-  height: 220px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 62%;
+  object-position: center 55%;
   border-radius: 14px;
 }
 .founder h2 { margin: 0 0 0.4rem; font-size: 1.55rem; }
@@ -481,9 +482,7 @@ h1 {
   .life-grid { grid-template-columns: 1fr 1fr 1fr; }
   .life img, .life .ph { height: 240px; }
   .hero-video .ph-x { font-size: 4.5rem; }
-  .founder-grid { grid-template-columns: 220px 1fr; padding: 0.9rem; }
-  .founder-grid img, .founder-grid .ph { height: 180px; }
-  .founder-grid img { object-position: center 72%; }
+  .founder-grid { grid-template-columns: 290px 1fr; padding: 0.9rem; align-items: center; }
   .band-grid { grid-template-columns: 0.8fr 1fr; }
 }
 @media (min-width: 980px) {
